@@ -17,9 +17,9 @@ Copia `.env.example` a `.env.local` y llena los datos. Se leen en `lib/config.ts
 
 | Variable | Qué es |
 | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Dirección final del sitio (para Open Graph) |
+| `NEXT_PUBLIC_SITE_URL` | Dirección final del sitio: `https://thebeartree.com` (para Open Graph) |
 | `NEXT_PUBLIC_WHATSAPP` | Número con código de país, sin signos (`523312345678`) |
-| `NEXT_PUBLIC_CAL_URL` | Link de la llamada de 15 minutos en Cal.com |
+| `NEXT_PUBLIC_CAL_URL` | Link de la llamada de 30 minutos en Cal.com |
 | `NEXT_PUBLIC_INSTAGRAM` | Usuario, sin `@` |
 | `NEXT_PUBLIC_CORREO` | Correo de contacto |
 | `NEXT_PUBLIC_WEBHOOK_URL` | Opcional. Si se llena, el formulario también envía los datos ahí |

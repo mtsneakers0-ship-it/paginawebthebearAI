@@ -82,7 +82,7 @@ export const DATO = {
 
 export const pasos = [
   {
-    titulo: "Diagnóstico gratis de 15 minutos",
+    titulo: "Diagnóstico gratis de 30 minutos",
     texto:
       "Platicamos de tu negocio, de cuántos mensajes te llegan y de dónde se te caen los clientes.",
   },
@@ -116,11 +116,12 @@ export const faqInicio: PreguntaFrecuente[] = [
   },
   {
     pregunta: "¿Cuánto tarda en estar listo?",
-    respuesta: "[TIEMPO REAL]",
+    respuesta:
+      "Depende de lo que necesite tu negocio. Te lo decimos con fechas claras en tu diagnóstico gratis.",
   },
   {
     pregunta: "¿Cuánto cuesta?",
     respuesta:
-      "Depende de tu giro y de lo que necesites, y te lo decimos en el diagnóstico. [RANGO DE PRECIO]",
+      "Cada sistema se arma a la medida de tu negocio, así que el precio depende de tu giro y de lo que necesites. Te lo decimos en tu diagnóstico gratis de 30 minutos.",
   },
 ];

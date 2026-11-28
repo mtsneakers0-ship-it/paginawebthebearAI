@@ -7,7 +7,7 @@ import { CONTACTO, esMarcador } from "@/lib/config";
 export const metadata: Metadata = {
   title: "Diagnóstico gratis",
   description:
-    "Calcula cuántos clientes pierde tu negocio por mensajes sin contestar y agenda un diagnóstico gratis de 15 minutos.",
+    "Calcula cuántos clientes pierde tu negocio por mensajes sin contestar y agenda un diagnóstico gratis de 30 minutos.",
   alternates: { canonical: "/diagnostico" },
 };
 
@@ -23,7 +23,7 @@ export default function Diagnostico() {
           </h1>
           <p className="mt-6 max-w-2xl text-lg text-hueso/85">
             Primero calcula cuánto te cuesta no contestar a tiempo. Después
-            pide tu diagnóstico por WhatsApp o agenda una llamada de 15
+            pide tu diagnóstico por WhatsApp o agenda una llamada de 30
             minutos.
           </p>
         </Container>
@@ -38,13 +38,13 @@ export default function Diagnostico() {
       <section className="on-hueso pb-16 md:pb-24" aria-labelledby="agenda">
         <Container>
           <h2 id="agenda" className="text-3xl md:text-4xl">
-            O agenda una llamada de 15 minutos
+            O agenda una llamada de 30 minutos
           </h2>
           <div className="mt-8">
             {hayAgenda ? (
               <iframe
                 src={CONTACTO.agenda}
-                title="Agenda tu diagnóstico de 15 minutos"
+                title="Agenda tu diagnóstico de 30 minutos"
                 loading="lazy"
                 className="h-[720px] w-full rounded-bear border-2 border-carbon bg-hueso"
               />

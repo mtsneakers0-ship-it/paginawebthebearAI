@@ -2,6 +2,10 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "thebear-ai",
   "compatibility_date": "2026-11-01",
+  "routes": [
+    { "pattern": "thebeartree.com", "custom_domain": true },
+    { "pattern": "www.thebeartree.com", "custom_domain": true }
+  ],
   "assets": {
     "directory": "./out",
     "not_found_handling": "404-page"
