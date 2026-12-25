@@ -6,6 +6,7 @@ import { MessageCircle } from "lucide-react";
 import type { ResultadoCalculadora } from "@/lib/calculadora";
 import { CONTACTO } from "@/lib/config";
 import { validarDiagnostico, type ErroresFormulario } from "@/lib/validacion";
+import { codigoVideo } from "@/lib/video";
 import { enviarAWebhook } from "@/lib/webhook";
 import { buildDiagnosticoMessage, buildWhatsAppUrl } from "@/lib/whatsapp";
 import { Campo, claseInput, describedBy } from "./Campos";
@@ -32,7 +33,8 @@ export function DiagnosticoForm({ giro, onGiroChange, opcionesGiro, resultado }:
     setErrores(nuevosErrores);
     if (Object.keys(nuevosErrores).length > 0) return;
 
-    const mensaje = buildDiagnosticoMessage({ nombre, negocio, giro }, resultado);
+    const video = codigoVideo(window.location.search);
+    const mensaje = buildDiagnosticoMessage({ nombre, negocio, giro }, resultado, video);
     const url = buildWhatsAppUrl(CONTACTO.whatsapp, mensaje);
     setUrlWhatsApp(url);
 
@@ -57,7 +59,7 @@ export function DiagnosticoForm({ giro, onGiroChange, opcionesGiro, resultado }:
         Pide tu diagnóstico gratis
       </h2>
       <p className="mt-3 text-carbon/80">
-        Cuéntanos de tu negocio y seguimos la plática por WhatsApp.
+        Cuéntanos de tu clínica y seguimos la plática por WhatsApp.
       </p>
 
       <form onSubmit={alEnviar} noValidate className="mt-8 grid gap-5">
@@ -73,7 +75,7 @@ export function DiagnosticoForm({ giro, onGiroChange, opcionesGiro, resultado }:
           />
         </Campo>
 
-        <Campo id="f-negocio" etiqueta="Nombre de tu negocio" error={errores.negocio}>
+        <Campo id="f-negocio" etiqueta="Nombre de tu clínica" error={errores.negocio}>
           <input
             id="f-negocio"
             className={claseInput}

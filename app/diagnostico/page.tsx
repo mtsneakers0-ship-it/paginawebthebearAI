@@ -7,7 +7,7 @@ import { CONTACTO, esMarcador } from "@/lib/config";
 export const metadata: Metadata = {
   title: "Diagnóstico gratis",
   description:
-    "Calcula cuántos clientes pierde tu negocio por mensajes sin contestar y agenda un diagnóstico gratis de 30 minutos.",
+    "Diagnóstico gratis de 30 minutos para clínicas de medicina estética y capilar, dental estética y dermatología en Guadalajara.",
   alternates: { canonical: "/diagnostico" },
 };
 
@@ -19,7 +19,7 @@ export default function Diagnostico() {
       <section className="bg-carbon text-hueso">
         <Container className="py-16 md:py-20">
           <h1 className="max-w-4xl text-4xl leading-[1.05] sm:text-5xl md:text-6xl">
-            Diagnóstico gratis para tu negocio
+            Diagnóstico gratis para tu clínica
           </h1>
           <p className="mt-6 max-w-2xl text-lg text-hueso/85">
             Primero calcula cuánto te cuesta no contestar a tiempo. Después

@@ -41,7 +41,7 @@ export function Calculadora({
       </p>
 
       <div className="mt-8 grid gap-5">
-        <Campo id="calc-giro" etiqueta="¿A qué se dedica tu negocio?">
+        <Campo id="calc-giro" etiqueta="¿A qué se dedica tu clínica?">
           <select
             id="calc-giro"
             className={claseInput}

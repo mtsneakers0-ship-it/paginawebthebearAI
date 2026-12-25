@@ -19,7 +19,8 @@ const secciones: { titulo: string; parrafos: string[] }[] = [
   {
     titulo: "Qué datos recabamos",
     parrafos: [
-      "Cuando pides tu diagnóstico gratis te pedimos: tu nombre, el nombre de tu negocio, el giro al que se dedica y tu número de WhatsApp. Si usas la calculadora, también guardamos los números que escribiste y el resultado, solo para continuar la plática contigo.",
+      "Si tu clínica califica o requiere revisión, el filtro te pide tu nombre, el nombre de la clínica, el municipio y tu número de WhatsApp. También incluye tus respuestas a las preguntas del filtro. Tú envías esos datos a WhatsApp o a Cal.com al hacer clic en el enlace correspondiente.",
+      "En el formulario de diagnóstico te pedimos tu nombre, el nombre y el sector de tu clínica y tu número de WhatsApp. Si completas la calculadora del diagnóstico, incluimos el resultado en el mensaje de WhatsApp.",
       "No pedimos datos personales sensibles, financieros ni patrimoniales.",
     ],
   },

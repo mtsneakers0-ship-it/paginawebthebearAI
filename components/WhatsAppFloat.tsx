@@ -1,8 +1,14 @@
+"use client";
+
 import { MessageCircle } from "lucide-react";
+import { usePathname } from "next/navigation";
 import { CONTACTO } from "@/lib/config";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 export function WhatsAppFloat() {
+  const pathname = usePathname();
+  if (pathname === "/") return null;
+
   return (
     <a
       href={buildWhatsAppUrl(

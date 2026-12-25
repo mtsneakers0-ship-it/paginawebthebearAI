@@ -10,12 +10,14 @@ export type ErroresFormulario = Partial<Record<keyof DatosFormulario, string>>;
 
 const MIN_DIGITOS_TELEFONO = 10;
 
-export function validarDiagnostico(datos: DatosFormulario): ErroresFormulario {
-  const errores: ErroresFormulario = {};
+export type DatosContacto = Pick<DatosFormulario, "nombre" | "whatsapp" | "acepta"> & {
+  clinica: string;
+};
 
+export function validarContacto(datos: DatosContacto): Partial<Record<keyof DatosContacto, string>> {
+  const errores: Partial<Record<keyof DatosContacto, string>> = {};
   if (!datos.nombre.trim()) errores.nombre = "Escribe tu nombre.";
-  if (!datos.negocio.trim()) errores.negocio = "Escribe el nombre de tu negocio.";
-  if (!datos.giro.trim()) errores.giro = "Elige a qué se dedica tu negocio.";
+  if (!datos.clinica.trim()) errores.clinica = "Escribe el nombre de tu clínica.";
 
   const digitos = datos.whatsapp.replace(/\D/g, "");
   if (digitos.length < MIN_DIGITOS_TELEFONO) {
@@ -27,4 +29,12 @@ export function validarDiagnostico(datos: DatosFormulario): ErroresFormulario {
   }
 
   return errores;
+}
+
+export function validarDiagnostico(datos: DatosFormulario): ErroresFormulario {
+  const { clinica, ...errores } = validarContacto({ ...datos, clinica: datos.negocio });
+  const erroresDiagnostico: ErroresFormulario = errores;
+  if (clinica) erroresDiagnostico.negocio = clinica;
+  if (!datos.giro.trim()) erroresDiagnostico.giro = "Elige a qué se dedica tu clínica.";
+  return erroresDiagnostico;
 }

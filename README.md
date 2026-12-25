@@ -7,7 +7,7 @@ Sitio de la agencia The Bear AI (Guadalajara). Next.js (App Router), TypeScript 
 ```bash
 npm install
 npm run dev      # http://localhost:3000
-npm test         # pruebas (calculadora, WhatsApp, formulario)
+npm test         # pruebas (filtro, enlaces, cupos, calculadoras y formulario)
 npm run build    # compilación de producción
 ```
 
@@ -26,10 +26,11 @@ Copia `.env.example` a `.env.local` y llena los datos. Se leen en `lib/config.ts
 
 ## Dónde está cada cosa
 
-- `content/giros.ts`: los 6 giros. Para agregar uno, añade un objeto a la lista y aparece su página, el menú y la tarjeta del inicio.
-- `content/home.ts`: textos del inicio (titular, capas, dato, pasos, preguntas).
-- `content/casos.ts`: casos reales. Vacío hasta que haya casos autorizados; mientras tanto `/casos` no se indexa.
-- `lib/calculadora.ts`, `lib/whatsapp.ts`, `lib/validacion.ts`, `lib/webhook.ts`: la lógica del diagnóstico, con pruebas en `tests/`.
+- **content/home.ts** contiene los textos del inicio, los sectores y las preguntas del filtro.
+- **lib/cupos.ts** define los lugares disponibles y el límite mensual.
+- **lib/filtro.ts** y **lib/enlaces-filtro.ts** contienen las reglas y arman los enlaces con la ficha.
+- **content/casos.ts** contiene los casos autorizados. La ruta **/casos** se excluye del índice mientras la lista está vacía.
+- **tests/** contiene las pruebas de la lógica del sitio.
 
 ## Marcadores pendientes
 

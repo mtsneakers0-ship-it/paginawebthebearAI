@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { giros } from "@/content/giros";
+import { sectores } from "@/content/home";
 import { calcularPerdida } from "@/lib/calculadora";
 import { Calculadora, type ValoresCalculadora } from "./Calculadora";
 import { DiagnosticoForm } from "./DiagnosticoForm";
@@ -13,10 +13,10 @@ const VALORES_INICIALES: ValoresCalculadora = {
   clientesPorCada10: "",
 };
 
-const OPCION_OTRO = "Otro negocio";
+const opcionesGiro = sectores.map(([nombre]) => nombre);
 
 export function DiagnosticoFlujo() {
-  const [giro, setGiro] = useState<string>(giros[0].nombre);
+  const [giro, setGiro] = useState<string>(opcionesGiro[0]);
   const [valores, setValores] = useState<ValoresCalculadora>(VALORES_INICIALES);
 
   const resultado = useMemo(() => {
@@ -33,8 +33,6 @@ export function DiagnosticoFlujo() {
       valores.porcentajeSinContestar !== "";
     return completo ? calcularPerdida(entrada) : null;
   }, [valores]);
-
-  const opcionesGiro = [...giros.map((g) => g.nombre), OPCION_OTRO];
 
   return (
     <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">

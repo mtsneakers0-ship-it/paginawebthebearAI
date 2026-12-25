@@ -23,7 +23,7 @@ const plex = IBM_Plex_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: "The Bear AI · IA para negocios locales en Guadalajara",
+    default: SITE.titulo,
     template: "%s · The Bear AI",
   },
   description: SITE.descripcion,
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "es_MX",
     siteName: SITE.nombre,
-    title: "The Bear AI · El oso que no hiberna",
+    title: SITE.titulo,
     description: SITE.descripcion,
   },
 };

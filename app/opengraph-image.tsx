@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "The Bear AI · El oso que no hiberna";
+export const alt = "The Bear AI · IA para clínicas de medicina estética y capilar, dental estética y dermatología en Guadalajara";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 export const dynamic = "force-static"; // requerido por output: "export"
@@ -41,8 +41,12 @@ export default function ImagenOpenGraph() {
           >
             The Bear AI
           </div>
-          <div style={{ fontSize: 38, marginTop: 20, color: "#FF6A2B", display: "flex" }}>
-            El oso que no hiberna.
+          <div style={{ fontSize: 34, marginTop: 20, color: "#FF6A2B", display: "flex" }}>
+            IA para clínicas en Guadalajara
+          </div>
+          <div style={{ fontSize: 24, marginTop: 12, display: "flex", flexDirection: "column" }}>
+            <div>Medicina estética y capilar</div>
+            <div>Dental estética y dermatología</div>
           </div>
         </div>
       </div>

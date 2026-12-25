@@ -28,6 +28,7 @@ export function formatearPesos(valor: number): string {
 export function buildDiagnosticoMessage(
   datos: DatosDiagnostico,
   resultado: ResultadoCalculadora | null,
+  video?: string | null,
 ): string {
   const lineas = [
     `Hola, soy ${datos.nombre} de ${datos.negocio} (${datos.giro}).`,
@@ -38,5 +39,6 @@ export function buildDiagnosticoMessage(
       `Con mis números, estimo que pierdo alrededor de ${resultado.clientesPerdidos} clientes y ${formatearPesos(resultado.pesosPerdidos)} al mes.`,
     );
   }
+  if (video) lineas.push(`Video de origen: ${video}`);
   return lineas.join("\n");
 }

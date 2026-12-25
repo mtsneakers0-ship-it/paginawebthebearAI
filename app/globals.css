@@ -6,6 +6,7 @@
   --color-grafito: #2a2826;
   --color-hueso: #f4f1ea;
   --color-gris-calido: #9a958c;
+  --color-arena: #e9e4da;
 
   --font-titulo: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
   --font-texto: var(--font-plex), ui-sans-serif, system-ui, sans-serif;
@@ -38,44 +39,78 @@ h3 {
   outline-offset: 3px;
 }
 
-/* En fondo carbón el anillo naranja se ve; en hueso se refuerza con carbón. */
 .on-hueso :focus-visible {
   outline-color: var(--color-carbon);
 }
 
-/* Huella que crece: las barras suben una tras otra. */
-@keyframes crecer {
-  from {
-    transform: scaleY(0);
+@layer components {
+  .home-band {
+    padding: 56px 20px;
+    scroll-margin-top: 80px;
   }
-  to {
-    transform: scaleY(1);
+
+  .home-column {
+    max-width: 640px;
+    margin-inline: auto;
   }
-}
 
-.dedo {
-  transform-box: fill-box;
-  transform-origin: bottom;
-}
+  .home :is(h1, h2, h3) {
+    letter-spacing: -0.01em;
+    text-wrap: wrap;
+  }
 
-.huella-anim .dedo {
-  animation: crecer 600ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
-.huella-anim .dedo:nth-child(2) {
-  animation-delay: 150ms;
-}
-.huella-anim .dedo:nth-child(3) {
-  animation-delay: 300ms;
-}
-.huella-anim .dedo:nth-child(4) {
-  animation-delay: 450ms;
+  .home h1 {
+    font-size: 40px;
+    line-height: 1.08;
+  }
+
+  .home h2 {
+    font-size: 32px;
+    line-height: 1.1;
+  }
+
+  .home h3 {
+    font-size: 21px;
+    line-height: 1.2;
+    scroll-margin-top: 84px;
+  }
+
+  .home .home-step-title {
+    font-size: 22px;
+  }
+
+  .home .home-result-title {
+    font-size: 26px;
+    line-height: 1.15;
+  }
+
+  .home-card {
+    @apply flex flex-col gap-1.5 rounded-bear p-5;
+  }
+
+  .home-number {
+    @apply font-titulo font-extrabold tracking-[-0.01em] text-naranja;
+  }
+
+  .home-action {
+    @apply flex min-h-[52px] cursor-pointer items-center justify-center rounded-bear bg-naranja px-5 py-2 text-center text-[17px] font-semibold text-carbon;
+  }
+
+  .home-action-outline {
+    @apply border border-hueso bg-transparent text-hueso;
+  }
+
+  .home-input {
+    @apply min-h-12 w-full rounded-bear border border-gris-calido bg-white px-3.5 text-base font-normal text-carbon aria-invalid:border-red-800;
+  }
+
+  .home-option {
+    @apply min-h-[52px] w-full cursor-pointer rounded-bear border border-gris-calido bg-white px-4 py-3 text-left font-medium text-carbon hover:border-carbon;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-  .huella-anim .dedo {
-    animation: none;
   }
 }
