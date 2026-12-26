@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildWhatsAppUrl, buildDiagnosticoMessage } from "@/lib/whatsapp";
+import { buildWhatsAppUrl, telefonoInternacional } from "@/lib/whatsapp";
 
 describe("buildWhatsAppUrl", () => {
   it("usa solo los dígitos del número y codifica el mensaje", () => {
@@ -19,24 +19,11 @@ describe("buildWhatsAppUrl", () => {
   });
 });
 
-describe("buildDiagnosticoMessage", () => {
-  const datos = { nombre: "Ana", negocio: "Clínica Sol", giro: "Clínicas dentales" };
-
-  it("incluye nombre, negocio y giro", () => {
-    const m = buildDiagnosticoMessage(datos, null);
-    expect(m).toContain("Ana");
-    expect(m).toContain("Clínica Sol");
-    expect(m).toContain("Clínicas dentales");
-  });
-
-  it("agrega el resultado de la calculadora cuando existe", () => {
-    const m = buildDiagnosticoMessage(datos, { clientesPerdidos: 48, pesosPerdidos: 48000 });
-    expect(m).toContain("48");
-    expect(m).toMatch(/48,000|48\,000|48 000/);
-  });
-
-  it("no menciona la calculadora si no hay resultado", () => {
-    const m = buildDiagnosticoMessage(datos, null);
-    expect(m).not.toMatch(/calculadora/i);
-  });
+describe("telefonoInternacional", () => {
+  it.each([
+    ["33 1234 5678", "+523312345678"],
+    ["+52 33 1234 5678", "+523312345678"],
+    ["52 1 33 1234 5678", "+523312345678"],
+    ["+1 (310) 555-0100", "+13105550100"],
+  ])("convierte %s", (entrada, salida) => expect(telefonoInternacional(entrada)).toBe(salida));
 });

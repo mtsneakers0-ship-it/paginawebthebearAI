@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { Container } from "@/components/Container";
 import { ConMarcadores } from "@/components/Marcadores";
+import { Portada, Seccion } from "@/components/sitio/Bloques";
 import { CONTACTO } from "@/lib/config";
 
 export const metadata: Metadata = {
   title: "Aviso de privacidad",
   description: "Cómo The Bear AI trata los datos personales que nos compartes.",
-  alternates: { canonical: "/aviso-de-privacidad" },
+  alternates: { canonical: "/aviso-de-privacidad/" },
 };
 
 const secciones: { titulo: string; parrafos: string[] }[] = [
@@ -19,8 +19,8 @@ const secciones: { titulo: string; parrafos: string[] }[] = [
   {
     titulo: "Qué datos recabamos",
     parrafos: [
-      "Si tu clínica califica o requiere revisión, el filtro te pide tu nombre, el nombre de la clínica, el municipio y tu número de WhatsApp. También incluye tus respuestas a las preguntas del filtro. Tú envías esos datos a WhatsApp o a Cal.com al hacer clic en el enlace correspondiente.",
-      "En el formulario de diagnóstico te pedimos tu nombre, el nombre y el sector de tu clínica y tu número de WhatsApp. Si completas la calculadora del diagnóstico, incluimos el resultado en el mensaje de WhatsApp.",
+      "Si tu clínica califica o requiere revisión, el formulario de diagnóstico te pide tu nombre, el nombre de la clínica, el estado, el municipio y tu número de WhatsApp. También incluye tus respuestas a las preguntas. Tú envías esos datos a WhatsApp o a Cal.com al hacer clic en el enlace correspondiente.",
+      "La Radiografía de pacientes perdidos te pide los mismos datos y el giro de tu clínica. El resultado se calcula en tu navegador. Nos llega solo si decides enviarlo por WhatsApp.",
       "No pedimos datos personales sensibles, financieros ni patrimoniales.",
     ],
   },
@@ -45,6 +45,7 @@ const secciones: { titulo: string; parrafos: string[] }[] = [
   {
     titulo: "Cookies y medición",
     parrafos: [
+      "Si llegas desde uno de nuestros videos, tu navegador guarda el código de ese video hasta que cierras la pestaña, para saber qué video te trajo. No te identifica.",
       "[COOKIES O MEDICIÓN: describir si se usan, y cuáles, antes de publicar].",
     ],
   },
@@ -59,35 +60,23 @@ const secciones: { titulo: string; parrafos: string[] }[] = [
 export default function AvisoDePrivacidad() {
   return (
     <>
-      <section className="bg-carbon text-hueso">
-        <Container className="py-16 md:py-20">
-          <h1 className="max-w-4xl text-4xl leading-[1.05] sm:text-5xl md:text-6xl">
-            Aviso de privacidad
-          </h1>
-        </Container>
-      </section>
-
-      <section className="on-hueso py-16 md:py-24">
-        <Container>
-          <div className="max-w-3xl">
-            <p className="rounded-bear border-2 border-dashed border-gris-calido p-4">
-              <ConMarcadores texto="[REVISIÓN LEGAL PENDIENTE]" /> Este es un
-              texto base. Debe revisarlo un abogado y llenarse con los datos
-              reales antes de publicar el sitio.
-            </p>
-            {secciones.map((s) => (
-              <section key={s.titulo} className="mt-10">
-                <h2 className="text-2xl md:text-3xl">{s.titulo}</h2>
-                {s.parrafos.map((p) => (
-                  <p key={p} className="mt-3 text-carbon/85">
-                    <ConMarcadores texto={p} />
-                  </p>
-                ))}
-              </section>
-            ))}
-          </div>
-        </Container>
-      </section>
+      <Portada titulo="Aviso de privacidad" />
+      <Seccion fondo="niebla">
+        <div className="max-w-3xl">
+          <p className="rounded-bear border border-dashed border-borde p-4">
+            <ConMarcadores texto="[REVISIÓN LEGAL PENDIENTE]" /> Este es un texto base. Debe revisarlo un
+            abogado y llenarse con los datos reales.
+          </p>
+          {secciones.map((s) => (
+            <section key={s.titulo} className="mt-10">
+              <h2 className="text-[26px] leading-tight">{s.titulo}</h2>
+              {s.parrafos.map((p) => (
+                <p key={p} className="mt-3 text-suave"><ConMarcadores texto={p} /></p>
+              ))}
+            </section>
+          ))}
+        </div>
+      </Seccion>
     </>
   );
 }

@@ -3,7 +3,7 @@ import { Fragment } from "react";
 /** Dato pendiente: se ve a propósito para que no pase a producción sin llenar. */
 export function Marcador({ children }: { children: string }) {
   return (
-    <span className="rounded-md bg-naranja/25 px-1.5 py-0.5 font-mono text-[0.9em] font-medium text-carbon outline outline-1 outline-dashed outline-carbon/40">
+    <span className="rounded-md bg-cobre/10 px-1.5 py-0.5 font-mono text-[0.9em] font-medium text-tinta outline outline-1 outline-dashed outline-tinta/40">
       {children}
     </span>
   );

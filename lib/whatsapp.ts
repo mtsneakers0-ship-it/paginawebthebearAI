@@ -1,11 +1,3 @@
-import type { ResultadoCalculadora } from "./calculadora";
-
-export type DatosDiagnostico = {
-  nombre: string;
-  negocio: string;
-  giro: string;
-};
-
 export function buildWhatsAppUrl(numero: string, mensaje?: string): string {
   const digitos = numero.replace(/\D/g, "");
   const texto = mensaje ? encodeURIComponent(mensaje) : "";
@@ -17,28 +9,11 @@ export function buildWhatsAppUrl(numero: string, mensaje?: string): string {
   return `https://wa.me/${digitos}${texto ? `?text=${texto}` : ""}`;
 }
 
-export function formatearPesos(valor: number): string {
-  return valor.toLocaleString("es-MX", {
-    style: "currency",
-    currency: "MXN",
-    maximumFractionDigits: 0,
-  });
-}
-
-export function buildDiagnosticoMessage(
-  datos: DatosDiagnostico,
-  resultado: ResultadoCalculadora | null,
-  video?: string | null,
-): string {
-  const lineas = [
-    `Hola, soy ${datos.nombre} de ${datos.negocio} (${datos.giro}).`,
-    "Quiero mi diagnóstico gratis de The Bear AI.",
-  ];
-  if (resultado) {
-    lineas.push(
-      `Con mis números, estimo que pierdo alrededor de ${resultado.clientesPerdidos} clientes y ${formatearPesos(resultado.pesosPerdidos)} al mes.`,
-    );
-  }
-  if (video) lineas.push(`Video de origen: ${video}`);
-  return lineas.join("\n");
+/** Número en formato internacional. Diez dígitos se toman como de México. */
+export function telefonoInternacional(telefono: string): string {
+  const digitos = telefono.replace(/\D/g, "");
+  if (digitos.length === 10) return `+52${digitos}`;
+  // +52 1 es el formato viejo de celular.
+  if (digitos.length === 13 && digitos.startsWith("521")) return `+52${digitos.slice(3)}`;
+  return `+${digitos}`;
 }

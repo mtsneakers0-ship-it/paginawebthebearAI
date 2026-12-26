@@ -5,9 +5,9 @@
 export const SITE = {
   nombre: "The Bear AI",
   lema: "El oso que no hiberna",
-  titulo: "The Bear AI · IA para clínicas en Guadalajara",
+  titulo: "The Bear AI · Sistema CSC para clínicas de estética",
   descripcion:
-    "Anuncios, páginas que filtran y chatbots de WhatsApp para clínicas de medicina estética y capilar, dental estética y dermatología en Guadalajara.",
+    "Captación, seguimiento y cierre de pacientes con IA para clínicas de medicina estética, dental y dermatología en todo México.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://thebeartree.com",
 } as const;
 

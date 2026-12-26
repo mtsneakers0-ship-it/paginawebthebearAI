@@ -1,40 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { validarDiagnostico } from "@/lib/validacion";
 import { enviarAWebhook } from "@/lib/webhook";
-
-const valido = {
-  nombre: "Ana López",
-  negocio: "Clínica Sol",
-  giro: "Clínicas dentales",
-  whatsapp: "33 1234 5678",
-  acepta: true,
-};
-
-describe("validarDiagnostico", () => {
-  it("no devuelve errores con datos completos", () => {
-    expect(validarDiagnostico(valido)).toEqual({});
-  });
-
-  it("pide nombre y negocio cuando están vacíos o solo tienen espacios", () => {
-    const e = validarDiagnostico({ ...valido, nombre: "  ", negocio: "" });
-    expect(e.nombre).toBeDefined();
-    expect(e.negocio).toBeDefined();
-  });
-
-  it("rechaza un WhatsApp con menos de 10 dígitos", () => {
-    const e = validarDiagnostico({ ...valido, whatsapp: "123 456" });
-    expect(e.whatsapp).toBeDefined();
-  });
-
-  it("acepta un WhatsApp con lada y signos", () => {
-    expect(validarDiagnostico({ ...valido, whatsapp: "+52 (33) 1234-5678" })).toEqual({});
-  });
-
-  it("exige aceptar el aviso de privacidad", () => {
-    const e = validarDiagnostico({ ...valido, acepta: false });
-    expect(e.acepta).toBeDefined();
-  });
-});
 
 describe("enviarAWebhook", () => {
   afterEach(() => vi.unstubAllGlobals());

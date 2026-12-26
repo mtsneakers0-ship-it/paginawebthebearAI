@@ -5,13 +5,12 @@ import {
   profesionalFiltro as profesional,
   textoPreguntasFiltro,
   tratamientosFiltro as tratamientos,
-} from "@/content/home";
+} from "@/content/filtro";
 
 export function preguntasFiltro(giro = "") {
   const opciones = [giros, tratamientos[giro] ?? [], profesional, mensajes, anuncios];
   return textoPreguntasFiltro.map((pregunta, i) => ({ pregunta, opciones: opciones[i] }));
 }
-
 
 export type EvaluacionFiltro = {
   resultado: "califica" | "por_revisar" | "no_califica";

@@ -1,17 +1,21 @@
 @import "tailwindcss";
 
 @theme {
-  --color-carbon: #141414;
-  --color-naranja: #ff6a2b;
-  --color-grafito: #2a2826;
-  --color-hueso: #f4f1ea;
-  --color-gris-calido: #9a958c;
-  --color-arena: #e9e4da;
+  --color-tinta: #101214;
+  --color-papel: #ffffff;
+  --color-niebla: #f4f5f5;
+  --color-suave: #565b60;
+  --color-linea: #dadddf;
+  --color-borde: #7c8287;
+  --color-cobre: #b4532a;
+  /* Sobre tinta */
+  --color-suave-claro: #c3c7ca;
+  --color-linea-oscura: #3a3e42;
 
   --font-titulo: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
   --font-texto: var(--font-plex), ui-sans-serif, system-ui, sans-serif;
 
-  --radius-bear: 12px;
+  --radius-bear: 6px;
 }
 
 html {
@@ -19,9 +23,11 @@ html {
 }
 
 body {
-  background: var(--color-hueso);
-  color: var(--color-carbon);
+  background: var(--color-papel);
+  color: var(--color-tinta);
   font-family: var(--font-texto);
+  font-size: 17px;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -29,83 +35,84 @@ h1,
 h2,
 h3 {
   font-family: var(--font-titulo);
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  font-weight: 600;
+  letter-spacing: -0.025em;
   text-wrap: balance;
 }
 
-:focus-visible {
-  outline: 3px solid var(--color-naranja);
-  outline-offset: 3px;
+p {
+  max-width: 62ch;
 }
 
-.on-hueso :focus-visible {
-  outline-color: var(--color-carbon);
+summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-cobre);
+  outline-offset: 2px;
+}
+
+/* Que el menú fijo no tape la pregunta, el campo con error o el resultado. */
+[tabindex="-1"],
+.campo {
+  scroll-margin-top: 110px;
+}
+
+/* El foco en un encabezado solo guía al lector de pantalla. */
+[tabindex="-1"]:focus-visible {
+  outline: none;
 }
 
 @layer components {
-  .home-band {
-    padding: 56px 20px;
-    scroll-margin-top: 80px;
+  .titulo-1 {
+    font-size: clamp(40px, 6vw, 72px);
+    line-height: 1.02;
+    max-width: 900px;
   }
 
-  .home-column {
-    max-width: 640px;
-    margin-inline: auto;
+  .titulo-2 {
+    font-size: clamp(32px, 4.4vw, 52px);
+    line-height: 1.06;
+    max-width: 720px;
   }
 
-  .home :is(h1, h2, h3) {
-    letter-spacing: -0.01em;
-    text-wrap: wrap;
-  }
-
-  .home h1 {
-    font-size: 40px;
-    line-height: 1.08;
-  }
-
-  .home h2 {
-    font-size: 32px;
-    line-height: 1.1;
-  }
-
-  .home h3 {
-    font-size: 21px;
-    line-height: 1.2;
-    scroll-margin-top: 84px;
-  }
-
-  .home .home-step-title {
-    font-size: 22px;
-  }
-
-  .home .home-result-title {
-    font-size: 26px;
+  .titulo-paso {
+    font-size: 30px;
     line-height: 1.15;
   }
 
-  .home-card {
-    @apply flex flex-col gap-1.5 rounded-bear p-5;
+  .boton {
+    @apply inline-flex min-h-[54px] cursor-pointer items-center justify-center rounded-bear bg-cobre px-[26px] text-center text-[17px] font-semibold text-white hover:bg-[#9c4522];
   }
 
-  .home-number {
-    @apply font-titulo font-extrabold tracking-[-0.01em] text-naranja;
+  .boton-linea {
+    @apply inline-flex min-h-[54px] cursor-pointer items-center justify-center rounded-bear border border-tinta px-[26px] text-center text-[17px] font-semibold text-tinta hover:bg-niebla;
   }
 
-  .home-action {
-    @apply flex min-h-[52px] cursor-pointer items-center justify-center rounded-bear bg-naranja px-5 py-2 text-center text-[17px] font-semibold text-carbon;
+  .enlace {
+    @apply inline-flex min-h-11 items-center font-semibold underline underline-offset-[5px];
   }
 
-  .home-action-outline {
-    @apply border border-hueso bg-transparent text-hueso;
+  .enlace-boton {
+    @apply min-h-11 cursor-pointer text-[15px] font-medium underline;
   }
 
-  .home-input {
-    @apply min-h-12 w-full rounded-bear border border-gris-calido bg-white px-3.5 text-base font-normal text-carbon aria-invalid:border-red-800;
+  .campo {
+    @apply min-h-[54px] w-full rounded-bear border border-borde bg-white px-3.5 text-[17px] font-normal text-tinta aria-invalid:border-red-700;
   }
 
-  .home-option {
-    @apply min-h-[52px] w-full cursor-pointer rounded-bear border border-gris-calido bg-white px-4 py-3 text-left font-medium text-carbon hover:border-carbon;
+  .opcion {
+    @apply min-h-[58px] w-full cursor-pointer rounded-bear border border-borde bg-white px-[18px] py-3 text-left font-medium hover:border-tinta hover:bg-niebla;
+  }
+
+  .hora {
+    @apply flex min-h-[58px] items-center justify-center rounded-bear border border-borde bg-white font-semibold hover:border-tinta hover:bg-niebla;
   }
 }
 
